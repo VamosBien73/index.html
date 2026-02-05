@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VaBien Akademi - İspanyolca Kelime Testi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a; --card: #1e293b; --accent: #fbbf24;
+            --success: #22c55e; --error: #ef4444; --text: #f8fafc;
+        }
+        body { background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; margin: 0; padding: 15px; -webkit-tap-highlight-color: transparent; }
+        .container { max-width: 600px; margin: auto; }
+        .header { text-align: center; padding: 20px; background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%); border-radius: 15px; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .timer { position: sticky; top: 10px; background: var(--accent); color: #000; padding: 8px; border-radius: 20px; text-align: center; font-weight: bold; z-index: 1000; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .section { background: var(--card); padding: 15px; border-radius: 12px; margin-bottom: 20px; border-left: 4px solid #38bdf8; }
+        .q-box { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .btn-opt { background: #334155; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+        .correct { background: var(--success) !important; font-weight: bold; }
+        .wrong { background: var(--error) !important; }
+        .feedback { display: none; margin-top: 10px; padding: 8px; border-radius: 5px; font-size: 0.85rem; background: rgba(0,0,0,0.2); }
+        input[type="text"] { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; }
+        .result-screen { display: none; text-align: center; padding: 40px 20px; }
+    </style>
+</head>
+<body>
+
+<div id="quiz-ui">
+    <div class="timer" id="timer">Süre: 45:00</div>
+    
+    <div class="container">
+        <div class="header">
+            <h2 style="margin:0;">VaBien Akademi</h2>
+            <p style="margin:5px 0 0; font-size:0.9rem;">A1 İspanyolca Seviye Tespit</p>
+        </div>
+
+        <div class="section">
+            <h3 style="color:var(--accent); margin-top:0;">1. Fiiller (-AR Grubu)</h3>
+            <div class="q-box" data-ans="Çalışmak">
+                <p><strong>Trabajar</strong> fiilinin Türkçe karşılığı nedir?</p>
+                <div class="btn-grid">
+                    <button class="btn-opt" onclick="sel(this, 'Ders Çalışmak', 'Estudiar ders çalışmaktır.')">Ders Çalışmak</button>
+                    <button class="btn-opt" onclick="sel(this, 'Çalışmak', 'Doğru! Genel çalışma eylemidir.')">Çalışmak</button>
+                    <button class="btn-opt" onclick="sel(this, 'Aramak', 'Buscar aramaktır.')">Aramak</button>
+                    <button class="btn-opt" onclick="sel(this, 'Ödemek', 'Pagar ödemektir.')">Ödemek</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 style="color:var(--accent); margin-top:0;">2. Kişilik Özellikleri</h3>
+            <div class="q-box">
+                <p>Görseldeki <strong>"Chismoso"</strong> ne demektir?</p>
+                <div class="btn-grid">
+                    <button class="btn-opt" onclick="sel(this, 'Dedikoducu', 'Harika! Chismoso dedikoducu demektir.')">Dedikoducu</button>
+                    <button class="btn-opt" onclick="sel(this, 'Kıskanç', 'Envidioso kıskançtır.')">Kıskanç</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            
+            <div class="q-box">
+                <p><strong>"Tacaño"</strong> kelimesinin anlamını yazınız:</p>
+                <input type="text" placeholder="Cevabınızı yazıp Enter'a basın..." onkeydown="txt(event, this, 'cimri', 'Doğru! Tacaño cimri/pinti demektir.')">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 style="color:var(--accent); margin-top:0;">3. "B" ile Başlayan Fiiller</h3>
+            <div class="q-box">
+                <p>Aşağıdakilerden hangisi <strong>"Banyo Yapmak"</strong> demektir?</p>
+                <div class="btn-grid">
+                    <button class="btn-opt" onclick="sel(this, 'Bañarse', 'Doğru cevap!')">Bañarse</button>
+                    <button class="btn-opt" onclick="sel(this, 'Bailar', 'Bailar dans etmektir.')">Bailar</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <button onclick="finish()" style="width:100%; padding:15px; background:var(--accent); border:none; border-radius:10px; font-weight:bold; cursor:pointer; margin-bottom:50px;">TESTİ BİTİR</button>
+    </div>
+</div>
+
+<div id="result-screen" class="container result-screen">
+    <h1 style="color:var(--accent);">Test Tamamlandı!</h1>
+    <div style="font-size:3rem; margin:20px 0;" id="score-val">0</div>
+    <p id="feedback-msg"></p>
+    <button onclick="location.reload()" style="background:#334155; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;">Tekrar Dene</button>
+</div>
+
+<script>
+    let score = 0;
+    let answered = 0;
+    let total = 4;
+    let time = 45 * 60;
+
+    const timer = setInterval(() => {
+        time--;
+        let m = Math.floor(time/60);
+        let s = time%60;
+        document.getElementById('timer').innerText = `Süre: ${m}:${s<10?'0':''}${s}`;
+        if(time <= 0) finish();
+    }, 1000);
+
+    function sel(btn, val, msg) {
+        const p = btn.parentElement.parentElement;
+        if(p.classList.contains('done')) return;
+        p.classList.add('done');
+        const fb = p.querySelector('.feedback');
+        fb.style.display = "block";
+        
+        // Basit kontrol mantığı (Örnek sorular için)
+        const correctOnes = ['Çalışmak', 'Dedikoducu', 'Bañarse'];
+        if(correctOnes.includes(val)) {
+            btn.classList.add('correct');
+            fb.innerHTML = "✅ Doğru! " + msg;
+            score += 25;
+        } else {
+            btn.classList.add('wrong');
+            fb.innerHTML = "❌ Yanlış. " + msg;
+            // Doğru olanı bul ve yeşil yap
+            Array.from(p.querySelectorAll('.btn-opt')).forEach(b => {
+                if(correctOnes.includes(b.innerText)) b.classList.add('correct');
+            });
+        }
+        answered++;
+    }
+
+    function txt(e, input, correct, msg) {
+        if(e.key === "Enter") {
+            const p = input.parentElement;
+            if(p.classList.contains('done')) return;
+            p.classList.add('done');
+            const fb = p.querySelector('.feedback');
+            fb.style.display = "block";
+            
+            if(input.value.toLowerCase().trim() === correct) {
+                input.style.borderColor = "var(--success)";
+                fb.innerHTML = "✅ " + msg;
+                score += 25;
+            } else {
+                input.style.borderColor = "var(--error)";
+                fb.innerHTML = "❌ Yanlış. " + msg;
+            }
+            answered++;
+            input.disabled = true;
+        }
+    }
+
+    function finish() {
+        clearInterval(timer);
+        document.getElementById('quiz-ui').style.display = "none";
+        document.getElementById('result-screen').style.display = "block";
+        document.getElementById('score-val').innerText = score + " / 100";
+        document.getElementById('feedback-msg').innerText = score >= 50 ? "Tebrikler, harika bir sonuç!" : "Biraz daha tekrarla başarabilirsin!";
+    }
+</script>
+</body>
+</html>
